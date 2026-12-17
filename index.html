@@ -2,58 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#087f69"><meta name="description" content="WoundCare Pro clinical wound-care learning and documentation prototype">
+<meta name="theme-color" content="#087f69"><meta name="description" content="WoundCare Pro wound-care education and assessment prototype">
 <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
 <title>WoundCare Pro</title>
 </head>
 <body>
-<header><div class="logo">✚</div><div><b>WoundCare Pro</b><small>Knowledge • Assessment • Healing</small></div><span class="version">V2.0</span></header>
+<header><div class="logo">✚</div><div><b>WoundCare Pro</b><small>Knowledge • Assessment • Healing</small></div><span class="version">V3.0</span></header>
 <main>
 <section id="home" class="page active">
-<div class="hero"><small>INDEPENDENT CLINICAL LEARNING PLATFORM</small><h1>Better wound care starts with knowledge.</h1><p>Assessment • Education • Progress</p></div>
+<div class="hero"><small>INDEPENDENT CLINICAL LEARNING PLATFORM</small><h1>Better wound care starts with knowledge.</h1><p>Assessment • Education • Progress • AI-assisted workflow</p></div>
 <h2>Explore</h2><div class="tiles">
 <button data-page="assessment"><i>🩺</i><b>Wound assessment</b><small>Record a new visit</small></button>
-<button data-page="ai"><i>✨</i><b>AI analysis</b><small>Planned clinical assistant</small></button>
+<button data-page="ai"><i>✨</i><b>AI image workspace</b><small>Upload and prepare an image</small></button>
 <button data-page="library"><i>📚</i><b>Wound library</b><small>Clinical learning</small></button>
 <button data-page="records"><i>📋</i><b>Case records</b><small>Visit history and reports</small></button>
 </div>
-<div class="notice">Clinical safety: this prototype does not diagnose wounds or recommend treatment. All findings and care decisions require qualified clinician assessment.</div>
+<div class="notice">Clinical safety: this prototype does not diagnose wounds, identify infection, or recommend treatment. All findings and care decisions require qualified clinician assessment.</div>
 </section>
+
 <section id="assessment" class="page">
-<h2>Wound assessment</h2><p class="muted">Enter the same case reference at each follow-up visit to build a timeline. Use fictional or non-identifying data only.</p>
+<h2>Wound assessment</h2><p class="muted">Use a non-identifying case reference. Repeat the same reference at follow-up visits to build a timeline.</p>
 <form id="caseForm" class="card">
 <label>Case reference<input id="ref" required placeholder="Example: WC-001"></label>
 <label>Wound category<select id="category"><option>Not yet classified</option><option>Diabetic foot ulcer</option><option>Pressure injury</option><option>Venous leg ulcer</option><option>Arterial ulcer</option><option>Surgical wound</option><option>Traumatic wound</option><option>Other</option></select></label>
 <label>Wound location<input id="location" placeholder="Example: lower leg"></label>
 <div class="three"><label>Length (cm)<input id="length" type="number" min="0" step=".1" inputmode="decimal"></label><label>Width (cm)<input id="width" type="number" min="0" step=".1" inputmode="decimal"></label><label>Depth (cm)<input id="depth" type="number" min="0" step=".1" inputmode="decimal"></label></div>
-<div class="area-box"><span>Estimated area (L × W)</span><strong id="areaPreview">— cm²</strong><small>Approximation only; irregular wound area requires calibrated image planimetry.</small></div>
+<div class="area-box"><span>Estimated area (L × W)</span><strong id="areaPreview">— cm²</strong><small>Rectangular approximation only; irregular wounds require calibrated planimetry.</small></div>
 <label>Wound bed<select id="tissue"><option>Granulation</option><option>Slough</option><option>Eschar</option><option>Mixed tissue</option><option>Unable to assess</option></select></label>
 <label>Exudate<select id="exudate"><option>Not assessed</option><option>None</option><option>Low</option><option>Moderate</option><option>High</option></select></label>
-<label>Wound photograph (preview only; not saved)<input id="photo" type="file" accept="image/jpeg,image/png" capture="environment"></label>
-<img id="preview" class="preview hidden" alt="Selected wound image">
 <label>Clinical notes<textarea id="notes" rows="3" placeholder="Non-identifying observations"></textarea></label>
 <button class="primary" type="submit">Save visit</button>
 </form>
-<p class="muted tiny">Demo data is stored in this browser only. Do not enter patient identifiers or real patient photographs. This is not a production medical record system.</p>
+<p class="muted tiny">Demo records are stored in this browser only. Do not enter patient identifiers or real patient photographs.</p>
 </section>
+
 <section id="ai" class="page">
-<h2>AI wound analysis</h2><div class="notice amber">AI analysis is not active. This screen does not run a machine-learning model or generate wound findings.</div>
-<div class="card"><h3>Planned AI capabilities</h3>
-<div class="feature">🧬 <span><b>Tissue segmentation</b><small>Assistive identification of visible granulation, slough and eschar.</small></span></div>
-<div class="feature">📐 <span><b>Wound measurement</b><small>Area and dimensions with a calibrated reference scale.</small></span></div>
-<div class="feature">🔎 <span><b>Classification support</b><small>Clinician-reviewed suggestions, not diagnosis.</small></span></div>
-<div class="feature">📈 <span><b>Healing comparison</b><small>Compare standardized photographs over time.</small></span></div></div>
-<div class="notice">A photograph alone cannot establish wound depth, infection, blood supply or underlying cause. All AI outputs must be verified by a qualified clinician.</div>
+<h2>AI image workspace</h2>
+<p class="muted">Prepare a wound photograph for a future secure AI service. This V3.0 build performs local file checks only; it does not run a trained AI model.</p>
+<div class="notice amber"><b>Prototype status:</b> Cloud AI is not connected. No image is uploaded to a server by this page.</div>
+<div class="card">
+<h3>1. Select a test image</h3>
+<div class="upload-actions">
+<label class="file-button">Choose image<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label class="file-button secondary-file">Use camera<input id="cameraFile" type="file" accept="image/*" capture="environment"></label>
+</div>
+<img id="aiPreview" class="preview hidden" alt="Selected image preview">
+<div id="imageMeta" class="image-meta muted">No image selected.</div>
+<div id="qualityResult" class="quality muted">Image checks will appear here.</div>
+<button id="prepareImage" class="primary" disabled>Prepare image</button>
+</div>
+<div class="card">
+<h3>2. Analysis workflow</h3>
+<div class="workflow"><span>✓ Image selected</span><span id="stepPrepared">○ Local checks pending</span><span>○ Secure cloud AI connection not configured</span><span>○ Clinician review pending</span></div>
+<button id="demoAnalysis" class="secondary" disabled>Preview example report format</button>
+<div id="demoResult" class="demo-result hidden"></div>
+</div>
+<div class="notice">A photograph alone cannot establish wound depth, infection, perfusion, cause or treatment needs. Remove identifying details and obtain appropriate consent before any future clinical image processing. Use only synthetic or approved de-identified test images during development.</div>
 </section>
+
 <section id="library" class="page">
 <h2>Wound care library</h2>
 <div class="card"><h3>Wound healing phases</h3><p>Haemostasis, inflammation, proliferation and remodelling are overlapping phases of wound healing.</p></div>
 <div class="card"><h3>Wound bed terminology</h3><p>Granulation, epithelialisation, slough and eschar describe visible tissue appearances.</p></div>
-<div class="card"><h3>Assessment framework</h3><p>Record wound location, dimensions, tissue, exudate, edges, surrounding skin and patient context.</p></div>
+<div class="card"><h3>Assessment framework</h3><p>Record wound location, dimensions, tissue, exudate, edges, surrounding skin and relevant patient context.</p></div>
 <div class="card"><h3>Escalation awareness</h3><p>Spreading redness, increasing pain, warmth, swelling, purulent discharge or systemic symptoms need timely clinical assessment.</p></div>
 <div class="card"><h3>Dressing selection</h3><p>Select dressings according to clinical assessment, wound goals, exudate, patient factors and local protocols.</p></div>
 </section>
-<section id="records" class="page"><h2>Case records</h2><p class="muted">Visits with the same case reference are grouped into one timeline.</p><div id="recordList"></div><button id="exportReport" class="secondary">Print / save all case reports as PDF</button><button id="clearRecords" class="danger">Clear demo records</button><p class="muted tiny">Printing uses your browser's print dialog. Choose “Save as PDF”. Records remain local to this browser.</p></section>
+
+<section id="records" class="page">
+<h2>Case records</h2><p class="muted">Visits with the same case reference are grouped into one timeline.</p><div id="recordList"></div>
+<button id="exportReport" class="secondary">Print / save case reports as PDF</button><button id="clearRecords" class="danger">Clear demo records</button>
+<p class="muted tiny">Records remain local to this browser. Printing uses your browser's print dialog; choose “Save as PDF”.</p>
+</section>
 </main>
 <nav><button class="active" data-page="home">⌂<small>Home</small></button><button data-page="assessment">＋<small>Assess</small></button><button data-page="ai">✧<small>AI</small></button><button data-page="library">▤<small>Library</small></button><button data-page="records">▣<small>Records</small></button></nav>
 <div id="toast" role="status"></div>

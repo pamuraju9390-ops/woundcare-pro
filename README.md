@@ -1,20 +1,21 @@
-# WoundCare Pro V2.0 prototype
+# WoundCare Pro V3.0 — AI image workspace prototype
 
-## V2 features
-- Live estimated area calculation (length × width)
-- Repeat visits grouped by case reference
-- Legacy V1 demo records are preserved and displayed
-- Browser print dialog for saving a case-record report as PDF
-- Service-worker cache version updated
+## What's new
+- AI image workspace with file selection and mobile camera capture.
+- Local JPG, PNG and WebP type and file-size checks.
+- Image dimensions and resolution notice.
+- Image preview and local preparation state.
+- Example report layout clearly labelled as demonstration only.
+- V2 case records remain compatible via the existing `wcp-demo-cases` localStorage key.
+- Service worker cache version updated to V3.
 
-## Deploy update
-Replace the six files in the GitHub repository root with these versions and commit to `main`. GitHub Pages will redeploy automatically.
+## Deploy
+Replace the six files in the root of the existing GitHub repository with these files and commit to `main`. GitHub Pages should redeploy automatically.
 
-## Important limitations
-- This is an educational/demo prototype, not a medical device or production clinical record system.
-- Area is a rectangular approximation (length × width), not calibrated wound planimetry.
-- Photograph selection is preview-only; images are not saved.
-- Data remains in browser localStorage and is not encrypted or synchronized.
-- Do not enter identifiable patient information or real patient photographs.
-- AI inference is not implemented.
-- Before clinical use, implement authentication, consent, encrypted storage, access controls, audit logs, backups, retention/deletion, clinical validation and applicable regulatory review.
+## Critical limitations
+- No trained AI model is connected. The example report is not generated from the selected image.
+- The image is previewed locally and is not uploaded to a server or saved with a case.
+- Local file checks do not assess focus, lighting, clinical suitability, tissue type, infection, depth or perfusion.
+- Existing records remain in browser localStorage; they are not encrypted, synchronized or suitable for production medical records.
+- Use synthetic or approved de-identified images only during development. Do not upload identifiable patient images.
+- Before clinical deployment, build a secure backend, authentication, consent workflow, encryption, role-based access, audit logging, retention/deletion and backup controls; validate the AI against clinician-labelled data and complete appropriate regulatory review.
