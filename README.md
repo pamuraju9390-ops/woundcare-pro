@@ -1,24 +1,20 @@
-# WoundCare Pro mobile web prototype
+# WoundCare Pro V2.0 prototype
 
-This is a phone-friendly Progressive Web App starter intended for early testing from an Android browser.
+## V2 features
+- Live estimated area calculation (length × width)
+- Repeat visits grouped by case reference
+- Legacy V1 demo records are preserved and displayed
+- Browser print dialog for saving a case-record report as PDF
+- Service-worker cache version updated
 
-## Included
-- Responsive home dashboard
-- Wound assessment form
-- Image selection and local preview
-- Demo case records stored in browser localStorage
-- Wound-care learning topics
-- AI feature roadmap screen
-- Basic offline caching after first successful load
-
-## Run from a phone
-1. Upload these files to a web hosting or browser-based development workspace that can serve static websites.
-2. Open the resulting HTTPS URL in Chrome on Android.
-3. Use Chrome menu > Add to Home screen / Install app if offered.
+## Deploy update
+Replace the six files in the GitHub repository root with these versions and commit to `main`. GitHub Pages will redeploy automatically.
 
 ## Important limitations
-- AI analysis is not implemented; the AI screen is a roadmap only.
-- Browser localStorage is not secure medical-record storage.
-- Do not enter identifiable patient data or upload real patient photos.
-- This is not a diagnostic or treatment tool.
-- Before clinical use, implement authentication, consent, encrypted storage, access controls, audit logs, retention/deletion, clinical validation and applicable regulatory review.
+- This is an educational/demo prototype, not a medical device or production clinical record system.
+- Area is a rectangular approximation (length × width), not calibrated wound planimetry.
+- Photograph selection is preview-only; images are not saved.
+- Data remains in browser localStorage and is not encrypted or synchronized.
+- Do not enter identifiable patient information or real patient photographs.
+- AI inference is not implemented.
+- Before clinical use, implement authentication, consent, encrypted storage, access controls, audit logs, backups, retention/deletion, clinical validation and applicable regulatory review.

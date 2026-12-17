@@ -7,36 +7,37 @@
 <title>WoundCare Pro</title>
 </head>
 <body>
-<header><div class="logo">✚</div><div><b>WoundCare Pro</b><small>Knowledge • Assessment • Healing</small></div><span class="version">V1.0</span></header>
+<header><div class="logo">✚</div><div><b>WoundCare Pro</b><small>Knowledge • Assessment • Healing</small></div><span class="version">V2.0</span></header>
 <main>
 <section id="home" class="page active">
 <div class="hero"><small>INDEPENDENT CLINICAL LEARNING PLATFORM</small><h1>Better wound care starts with knowledge.</h1><p>Assessment • Education • Progress</p></div>
 <h2>Explore</h2><div class="tiles">
-<button data-page="assessment"><i>🩺</i><b>Wound assessment</b><small>Document observations</small></button>
+<button data-page="assessment"><i>🩺</i><b>Wound assessment</b><small>Record a new visit</small></button>
 <button data-page="ai"><i>✨</i><b>AI analysis</b><small>Planned clinical assistant</small></button>
 <button data-page="library"><i>📚</i><b>Wound library</b><small>Clinical learning</small></button>
-<button data-page="records"><i>📋</i><b>Case records</b><small>Saved demo cases</small></button>
+<button data-page="records"><i>📋</i><b>Case records</b><small>Visit history and reports</small></button>
 </div>
 <div class="notice">Clinical safety: this prototype does not diagnose wounds or recommend treatment. All findings and care decisions require qualified clinician assessment.</div>
 </section>
 <section id="assessment" class="page">
-<h2>Wound assessment</h2><p class="muted">Use a non-identifying case reference. Do not enter patient names or contact details.</p>
+<h2>Wound assessment</h2><p class="muted">Enter the same case reference at each follow-up visit to build a timeline. Use fictional or non-identifying data only.</p>
 <form id="caseForm" class="card">
 <label>Case reference<input id="ref" required placeholder="Example: WC-001"></label>
 <label>Wound category<select id="category"><option>Not yet classified</option><option>Diabetic foot ulcer</option><option>Pressure injury</option><option>Venous leg ulcer</option><option>Arterial ulcer</option><option>Surgical wound</option><option>Traumatic wound</option><option>Other</option></select></label>
 <label>Wound location<input id="location" placeholder="Example: lower leg"></label>
-<div class="three"><label>Length cm<input id="length" type="number" min="0" step=".1"></label><label>Width cm<input id="width" type="number" min="0" step=".1"></label><label>Depth cm<input id="depth" type="number" min="0" step=".1"></label></div>
+<div class="three"><label>Length (cm)<input id="length" type="number" min="0" step=".1" inputmode="decimal"></label><label>Width (cm)<input id="width" type="number" min="0" step=".1" inputmode="decimal"></label><label>Depth (cm)<input id="depth" type="number" min="0" step=".1" inputmode="decimal"></label></div>
+<div class="area-box"><span>Estimated area (L × W)</span><strong id="areaPreview">— cm²</strong><small>Approximation only; irregular wound area requires calibrated image planimetry.</small></div>
 <label>Wound bed<select id="tissue"><option>Granulation</option><option>Slough</option><option>Eschar</option><option>Mixed tissue</option><option>Unable to assess</option></select></label>
 <label>Exudate<select id="exudate"><option>Not assessed</option><option>None</option><option>Low</option><option>Moderate</option><option>High</option></select></label>
-<label>Wound photograph<input id="photo" type="file" accept="image/jpeg,image/png" capture="environment"></label>
+<label>Wound photograph (preview only; not saved)<input id="photo" type="file" accept="image/jpeg,image/png" capture="environment"></label>
 <img id="preview" class="preview hidden" alt="Selected wound image">
 <label>Clinical notes<textarea id="notes" rows="3" placeholder="Non-identifying observations"></textarea></label>
-<button class="primary" type="submit">Save demo case</button>
+<button class="primary" type="submit">Save visit</button>
 </form>
-<p class="muted tiny">This prototype stores demo case text on this device only. It does not upload photographs or provide secure medical-record storage.</p>
+<p class="muted tiny">Demo data is stored in this browser only. Do not enter patient identifiers or real patient photographs. This is not a production medical record system.</p>
 </section>
 <section id="ai" class="page">
-<h2>AI wound analysis</h2><div class="notice amber">AI analysis is not active in this prototype. No machine-learning inference is performed.</div>
+<h2>AI wound analysis</h2><div class="notice amber">AI analysis is not active. This screen does not run a machine-learning model or generate wound findings.</div>
 <div class="card"><h3>Planned AI capabilities</h3>
 <div class="feature">🧬 <span><b>Tissue segmentation</b><small>Assistive identification of visible granulation, slough and eschar.</small></span></div>
 <div class="feature">📐 <span><b>Wound measurement</b><small>Area and dimensions with a calibrated reference scale.</small></span></div>
@@ -52,7 +53,7 @@
 <div class="card"><h3>Escalation awareness</h3><p>Spreading redness, increasing pain, warmth, swelling, purulent discharge or systemic symptoms need timely clinical assessment.</p></div>
 <div class="card"><h3>Dressing selection</h3><p>Select dressings according to clinical assessment, wound goals, exudate, patient factors and local protocols.</p></div>
 </section>
-<section id="records" class="page"><h2>Case records</h2><div id="recordList"></div><button id="clearRecords" class="secondary">Clear demo records</button><p class="muted tiny">Temporary prototype records only. Not a production medical record system.</p></section>
+<section id="records" class="page"><h2>Case records</h2><p class="muted">Visits with the same case reference are grouped into one timeline.</p><div id="recordList"></div><button id="exportReport" class="secondary">Print / save all case reports as PDF</button><button id="clearRecords" class="danger">Clear demo records</button><p class="muted tiny">Printing uses your browser's print dialog. Choose “Save as PDF”. Records remain local to this browser.</p></section>
 </main>
 <nav><button class="active" data-page="home">⌂<small>Home</small></button><button data-page="assessment">＋<small>Assess</small></button><button data-page="ai">✧<small>AI</small></button><button data-page="library">▤<small>Library</small></button><button data-page="records">▣<small>Records</small></button></nav>
 <div id="toast" role="status"></div>
